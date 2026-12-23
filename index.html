@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Tree Workshop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="themes/vintage.css">
+    <link rel="stylesheet" href="themes/magic.css">
+</head>
+
+<body class="theme-vintage">
+
+    <h1>Christmas Tree Workshop</h1>
+    <p>Decorate your very own Christmas tree!</p>
+    <div id="theme-selector">
+        <button onclick="changeTheme('vintage')">
+            Vintage Christmas
+        </button>
+
+        <button onclick="changeTheme('magic')">
+            Christmas Magic
+        </button>
+    </div>
+
+    <main id="workshop">
+
+        <div id="christmas-scene">
+
+            <div id="tree">
+                <div class="tree-top"></div>
+                <div class="tree-middle"></div>
+                <div class="tree-bottom"></div>
+                <div class="tree-trunk"></div>
+                <div class="present present-red"></div>
+                <div class="present present-gold"></div>
+                <div class="present present-blue"></div>
+            </div>
+
+        </div>
+        <aside id="workshop-controls">
+
+            <div id="ornament-tray">
+                <h2>Decorations</h2>
+
+                <div id="ornament-buttons"></div>
+                <button id="reset-tree" onclick="resetTree()">
+                    Reset Decorations
+                </button>
+            </div>
+
+            <div id="light-controls">
+                <h2>Christmas Lights</h2>
+
+                <button onclick="changeLights('warm')">Warm White</button>
+                <button onclick="changeLights('multi')">Multicolor</button>
+                <button onclick="changeLights('off')">Lights Off</button>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

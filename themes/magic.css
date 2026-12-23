@@ -1,0 +1,23 @@
+.theme-magic #christmas-scene {
+    background-image: url("../assets/magic/background.png");
+}
+
+.theme-magic #tree {
+    background-image: url("../assets/magic/tree.png");
+}
+
+.theme-magic {
+    --page-background: #243052;
+    --panel-background: #35436c;
+    --text-color: #ffe1ef;
+    --accent-color: #f5b9dc;
+    --accent-text: #243052;
+    --border-color: #9b8bc7;
+    --button-background: #46547e;
+    --reset-background: #b85b91;
+    --reset-text: #ffffff;
+    --panel-radius: 24px;
+    --button-radius: 20px;
+    --theme-font: "Trebuchet MS", sans-serif;
+}
+

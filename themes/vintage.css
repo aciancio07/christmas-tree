@@ -1,0 +1,23 @@
+.theme-vintage #christmas-scene {
+    background-image: url("../assets/vintage/background.png");
+}
+
+.theme-vintage #tree {
+    background-image: url("../assets/vintage/tree.png");
+}
+
+.theme-vintage {
+    --page-background: #102d38;
+    --panel-background: #1b3b44;
+    --text-color: #f5e6cc;
+    --accent-color: #c9a66b;
+    --accent-text: #102d38;
+    --border-color: #92774e;
+    --button-background: #28454d;
+    --reset-background: #8b2635;
+    --reset-text: #f5e6cc;
+    --panel-radius: 16px;
+    --button-radius: 8px;
+    --theme-font: Georgia, serif;
+}
+

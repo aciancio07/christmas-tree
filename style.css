@@ -1,0 +1,530 @@
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    text-align: center;
+    background-color: #101e2c;
+    color: #f5e6cc;
+}
+
+#christmas-scene {
+    position: relative;
+    width: 700px;
+    max-width: 95%;
+    aspect-ratio: 1 / 1;
+    margin: 20px auto;
+    background: linear-gradient(#182b40, #30465a);
+    border-radius: 20px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#tree {
+    position: relative;
+    width: 68.57%;
+    max-width: 480px;
+    aspect-ratio: 480 / 620;
+    margin: 4% auto;
+}
+
+.tree-top,
+.tree-middle,
+.tree-bottom {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.tree-top {
+    width: 140px;
+    height: 150px;
+    top: 0;
+    background-color: #347d50;
+    z-index: 3;
+}
+
+.tree-middle {
+    width: 220px;
+    height: 180px;
+    top: 75px;
+    background-color: #286b42;
+    z-index: 2;
+}
+
+.tree-bottom {
+    width: 300px;
+    height: 210px;
+    top: 135px;
+    background-color: #205638;
+    z-index: 1;
+}
+
+.tree-trunk {
+    position: absolute;
+    width: 40px;
+    height: 65px;
+    top: 315px;
+    left: 130px;
+    background-color: #805333;
+}
+
+#ornament-tray {
+    margin: 20px auto;
+    padding: 15px;
+}
+
+.ornament {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    margin: 8px;
+    cursor: pointer;
+    box-shadow: 0 3px 6px #0006;
+}
+
+.red {
+    background: radial-gradient(circle at 30% 25%, #ffaaaa, #c51d32 55%, #650010);
+}
+
+.gold {
+    background: radial-gradient(circle at 30% 25%, #fff5ba, #d4a017 55%, #806000);
+}
+
+.silver {
+    background: radial-gradient(circle at 30% 25%, #ffffff, #b0b8c5 55%, #606975);
+}
+
+.blue {
+    background: radial-gradient(circle at 30% 25%, #aaddff, #2468c4 55%, #102c65);
+}
+
+.ornament:hover {
+    transform: scale(1.2);
+}
+
+.ornament.selected {
+    outline: 2px solid white;
+    outline-offset: 5px;
+}
+
+.decoration {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    box-shadow: 0 2px 5px #0005;
+}
+
+.christmas-light {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #fff4b0;
+    color: #ffdb70;
+    box-shadow: 0 0 8px 3px #ffdb70;
+    z-index: 11;
+    pointer-events: none;
+    animation: twinkle 2s infinite alternate;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.25;
+        box-shadow: 0 0 3px 1px currentColor;
+    }
+
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 12px 4px currentColor;
+    }
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    background-color: white;
+    border-radius: 50%;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 20;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        top: -10px;
+        transform: translateX(0);
+    }
+
+    to {
+        top: 100%;
+        transform: translateX(30px);
+    }
+}
+
+.tree-star {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    top: -20px;
+    left: 125px;
+    background: linear-gradient(135deg, #fff7c2, #ffd700, #b8860b);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%,
+            68% 57%, 79% 95%, 50% 72%,
+            21% 95%, 32% 57%, 2% 35%,
+            39% 35%);
+    z-index: 15;
+    animation: star-glow 3s infinite alternate;
+}
+
+@keyframes star-glow {
+    from {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+.present {
+    position: absolute;
+    border-radius: 3px;
+    z-index: 12;
+    box-shadow: 3px 4px 8px #0005;
+}
+
+.present-red {
+    width: 65px;
+    height: 50px;
+    left: 35px;
+    bottom: 0;
+    background-color: #b52235;
+    --ribbon: #eac568;
+}
+
+.present-gold {
+    width: 45px;
+    height: 65px;
+    left: 90px;
+    bottom: 0;
+    background-color: #d4a017;
+    --ribbon: #a51d30;
+}
+
+.present-blue {
+    width: 75px;
+    height: 40px;
+    right: 25px;
+    bottom: 0;
+    background-color: #3976a8;
+    --ribbon: #e8e8e8;
+}
+
+.present::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--ribbon);
+}
+
+.present::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 10px;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--ribbon);
+}
+
+.decoration {
+    cursor: pointer;
+}
+
+.decoration:hover {
+    outline: 2px dashed white;
+    outline-offset: 3px;
+}
+
+#light-controls button {
+    background-color: #30465a;
+    color: #f5e6cc;
+    border: 1px solid #62798d;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+#light-controls button:hover {
+    background-color: #49677e;
+}
+
+#reset-tree {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 20px;
+    background-color: #8b2635;
+    color: #f5e6cc;
+    border: 1px solid #c75c6c;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#reset-tree:hover {
+    background-color: #b53849;
+}
+
+#theme-selector {
+    margin: 20px auto;
+}
+
+#theme-selector button {
+    font-family: inherit;
+    font-size: 15px;
+    background-color: #ffffff15;
+    color: inherit;
+    border: 1px solid #ffffff40;
+    border-radius: 20px;
+    padding: 10px 18px;
+    margin: 4px;
+    cursor: pointer;
+}
+
+#theme-selector button:hover {
+    background-color: #ffffff30;
+}
+
+.tree-top,
+.tree-middle,
+.tree-bottom,
+.tree-trunk,
+.present,
+.tree-star {
+    display: none;
+}
+
+#tree {
+    background-size: contain;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+#ornament-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+#ornament-buttons .ornament {
+    width: 60px;
+    height: 60px;
+    margin: 0;
+    background-color: transparent;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.decoration.artwork-ornament {
+    width: 10%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#workshop {
+    display: grid;
+    grid-template-columns: minmax(0, min(700px, calc(100dvh - 200px))) 280px;
+    align-items: start;
+    justify-content: center;
+    gap: 24px;
+    width: 95%;
+    max-width: 1040px;
+    margin: 24px auto;
+}
+
+#workshop #christmas-scene {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+#workshop-controls {
+    box-sizing: border-box;
+    padding: 18px;
+    border: 1px solid #ffffff30;
+    border-radius: 20px;
+    background-color: #ffffff08;
+}
+
+#workshop-controls #ornament-tray {
+    margin: 0;
+    padding: 0;
+}
+
+@media (max-width: 850px) {
+    #workshop {
+        grid-template-columns: minmax(0, 700px);
+    }
+}
+
+/* Theme appearance */
+
+body {
+    background-color: var(--page-background);
+    color: var(--text-color);
+    font-family: var(--theme-font);
+}
+
+#workshop-controls {
+    background-color: var(--panel-background);
+    border-color: var(--border-color);
+    border-radius: var(--panel-radius);
+}
+
+h1 {
+    color: var(--accent-color);
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 18px 0 8px;
+    letter-spacing: 1px;
+}
+
+h2 {
+    font-size: 22px;
+    margin: 12px 0 18px;
+}
+
+button {
+    font-family: inherit;
+}
+
+#christmas-scene {
+    border-radius: var(--panel-radius);
+}
+
+/* Theme selector buttons */
+
+#theme-selector button {
+    background-color: var(--button-background);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--button-radius);
+    padding: 10px 20px;
+    margin: 4px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Active theme */
+
+.theme-vintage #theme-selector button[onclick="changeTheme('vintage')"],
+.theme-magic #theme-selector button[onclick="changeTheme('magic')"] {
+    background-color: var(--accent-color);
+    color: var(--accent-text);
+    border-color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* Ornament tray appearance */
+
+#ornament-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#ornament-buttons .ornament {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background-color: var(--button-background);
+    background-size: 80%;
+    border: 1px solid var(--border-color);
+    border-radius: var(--button-radius);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+#ornament-buttons .ornament:hover {
+    transform: scale(1.05);
+    border-color: var(--accent-color);
+}
+
+#ornament-buttons .ornament.selected {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Lighting controls */
+
+#light-controls {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+#light-controls button {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px 12px;
+    background-color: var(--button-background);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--button-radius);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#light-controls button:hover {
+    border-color: var(--accent-color);
+}
+
+#light-controls button.active {
+    background-color: var(--accent-color);
+    color: var(--accent-text);
+    border-color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* Reset decorations */
+
+#reset-tree {
+    width: 100%;
+    background-color: var(--reset-background);
+    color: var(--reset-text);
+    border: 1px solid var(--border-color);
+    border-radius: var(--button-radius);
+    font-size: 14px;
+}
+
+#reset-tree:hover {
+    background-color: var(--reset-background);
+    filter: brightness(1.15);
+}
+
